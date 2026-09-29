@@ -14,7 +14,7 @@
                 const patientList = document.getElementById('patientList');
 
                 try {
-                    const response = await fetch('http://localhost:3000/patients');
+                    const response = await fetch('http://localhost:5000/patients');
                     const patients = await response.json();
 
                     if (!patients.length) {
