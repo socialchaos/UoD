@@ -2,11 +2,22 @@
 <html>
     <head>
         <Title>Patient Records</Title>
-        <Body>
+    </head>
+    <Body>
 
-            <h1> Patient Records </h1>
-            <h2 id="date"></h2>
-        
-        </Body>
+        <h1> Patient Records </h1>
+        <h2 id="date"></h2>
+
+        <form id="patientForm">
+            <label for="patientFirstName">First Name:</label>
+            <input type="text" id="patientFirstName" name="patientFirstName">
+            <label for="patientLastName">Last Name:</label>
+            <input type="text" id="patientLastName" name="patientLastName">
+            <label for="patientDOB">Date of Birth:</label>
+            <input type="date" id="patientDOB" name="patientDOB">
+            <button type="submit">Save</button>
+        </form>
+
+    </Body>
 </html>
 
