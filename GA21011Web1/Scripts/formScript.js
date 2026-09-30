@@ -10,13 +10,14 @@ const patientMobileField = document.getElementById("patientMobile");
 const patientEmailField = document.getElementById("patientEmail");
 const patientHistoryField = document.getElementById("patientHistory");
 
+   //   AI Helped with Patient ID Generation
 if (patientIdField) {
 	const storedNumber = Number.parseInt(
 		localStorage.getItem("PatientNumber") || "0",
 		10
 	);
 
-   //   AI Helped with Patient ID Generation
+
 	const nextNumber = Number.isNaN(storedNumber) ? 1 : storedNumber + 1;
 
 	patientIdField.value = `FH${String(nextNumber).padStart(3, "0")}`;
