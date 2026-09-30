@@ -1,14 +1,16 @@
 //this script is used only by enter.html
+//const
 const patientIdField = document.getElementById("patientId");
 const patientFirstNameField = document.getElementById("patientFirstName");
-const patientLastNameField = document.getElementById("patientLastName");
 const patientDateOfBirthField = document.getElementById("patientDateOfBirth");
-const patientHeightField = document.getElementById("patientHeight");
-const patientWeightField = document.getElementById("patientWeight");
-const patientSexField = document.getElementById("patientSex");
-const patientMobileField = document.getElementById("patientMobile");
-const patientEmailField = document.getElementById("patientEmail");
-const patientHistoryField = document.getElementById("patientHistory");
+// Variables
+var patientLastNameField = document.getElementById("patientLastName");
+var patientHeightField = document.getElementById("patientHeight");
+var patientWeightField = document.getElementById("patientWeight");
+var patientSexField = document.getElementById("patientSex");
+var patientMobileField = document.getElementById("patientMobile");
+var patientEmailField = document.getElementById("patientEmail");
+var patientHistoryField = document.getElementById("patientHistory");
 
    //   AI Helped with Patient ID Generation
 if (patientIdField) {
