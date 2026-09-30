@@ -15,6 +15,8 @@ if (patientIdField) {
 		localStorage.getItem("PatientNumber") || "0",
 		10
 	);
+
+   //   AI Helped with Patient ID Generation
 	const nextNumber = Number.isNaN(storedNumber) ? 1 : storedNumber + 1;
 
 	patientIdField.value = `FH${String(nextNumber).padStart(3, "0")}`;
