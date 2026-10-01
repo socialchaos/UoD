@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <Title>Enter Patient Information</Title>
+        <link rel="stylesheet" href="Styles/patientIn.css">
+        <script src="Scripts/formScript.js" defer></script>
+    </head>
+    <body>
+        <!-- patientId is gernerated and can be changed by user. -->
+        <h1>Sunny Meadows Hospital</h1>
+        <h2>Please enter the following details:</h2>
+        <p>Please complete all fields.</p>
+            <form id="patientForm" method="post">
+                <div><!-- Input fields for Patient Information.-->
+                    <label for="patientId">Patient ID:</label>
+                    <input type="text" id="patientId" name="patientId" readonly>
+                </div>
+                <div>
+                    <label for="patientFirstName">First Name:</label>
+                    <input type="text" id="patientFirstName" name="patientFirstName">
+                </div>
+                <div>
+                    <label for="patientLastName">Last Name:</label>
+                    <input type="text" id="patientLastName" name="patientLastName">
+                </div>
+                <div>
+                    <label for="patientDateOfBirth">Date of Birth:</label>
+                    <input type="date" id="patientDateOfBirth" name="patientDateOfBirth">
+                </div>
+                <div>
+                    <label for="patientHeight">Height (in centimeters):</label>
+                    <input type="number" step="0.1" id="patientHeight" name="patientHeight">
+                </div>
+                <div>
+                    <label for="patientWeight">Weight (in kilograms):</label>
+                    <input type="number" step="0.1" id="patientWeight" name="patientWeight">
+                </div>
+                <div>
+                    <label for="patientSex">Sex:</label>
+                    <select id="patientSex" name="patientSex">
+                        <option value="">Select</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Prefer not to say">Prefer not to say</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="patientMobile">Mobile:</label>
+                    <input type="tel" id="patientMobile" name="patientMobile">
+                </div>
+                <div>
+                    <label for="patientEmail">Email:</label>
+                    <input type="email" id="patientEmail" name="patientEmail">
+                </div>
+                <div>
+                    <label for="patientHistory">Medical History:</label>
+                    <textarea id="patientHistory" name="patientHistory"></textarea>
+                </div>
+                <button type="submit">Submit Patient Information</button>
+            </form>
+        </div>
+    </body>
+</html>

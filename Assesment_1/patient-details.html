@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Patient Details</title>
+    </head>
+    <body>
+        <h1>Patient Details</h1>
+        <p><a href="index.html">Back to form</a></p>
+
+        <ul id="patientList"></ul>
+
+        <script>
+            async function loadPatients() {
+                const patientList = document.getElementById('patientList');
+
+                try {
+                    const response = await fetch('http://localhost:5000/patients');
+                    const patients = await response.json();
+
+                    if (!patients.length) {
+                        patientList.innerHTML = '<li>No patients saved yet.</li>';
+                        return;
+                    }
+
+                    patientList.innerHTML = patients.map(patient => `
+                        <li>
+                            <h3>${patient.patientId} - ${patient.patientFirstName} ${patient.patientLastName}</h3>
+                            <p><strong>Date of Birth:</strong> ${patient.patientDateOfBirth || 'N/A'}</p>
+                            <p><strong>Height:</strong> ${patient.patientHeight || 'N/A'}</p>
+                            <p><strong>Weight:</strong> ${patient.patientWeight || 'N/A'}</p>
+                            <p><strong>Sex:</strong> ${patient.patientSex || 'N/A'}</p>
+                            <p><strong>Mobile:</strong> ${patient.patientMobile || 'N/A'}</p>
+                            <p><strong>Email:</strong> ${patient.patientEmail || 'N/A'}</p>
+                            <p><strong>Medical History:</strong> ${patient.patientHistory || 'N/A'}</p>
+                        </li>
+                    `).join('');
+                } catch (error) {
+                    patientList.innerHTML = '<li>Unable to load patient details.</li>';
+                    console.error('Load patients error:', error);
+                }
+            }
+
+            loadPatients();
+        </script>
+    </body>
+</html>
