@@ -90,26 +90,34 @@ const pIntro = document.getElementById("intro");
 const introText = pIntro.textContent;
 pIntro.innerHTML = `<strong>Introduction:</strong> ${introText}`;
 
-//Find the Button
 const displayButton = document.getElementById("display");
-displayButton.addEventListener(
-    "click",
-    function() {
-        console.log("Button clicked");
-    }
-);
+const collectionBody = document.getElementById("collectionBody");
 
-function displayCollection(mediaCollection)
-{
-    for (let i=0; i < mediaCollection.length; i++)
-    {
-        console.log(`Title: ${mediaCollection[i].title}`);
-        console.log(`Creator: ${mediaCollection[i].creator}`);
-        console.log(`Category: ${mediaCollection[i].category}`);
-        console.log(`Release Year: ${mediaCollection[i].releaseYear}`);
-        console.log(`Rating: ${mediaCollection[i].rating}`);
-        console.log(`Completed: ${mediaCollection[i].isCompleted}`);
-        console.log("--------------------");
+displayButton.addEventListener("click", function() {
+    displayCollection(mediaCollection);
+});
+
+function displayCollection(collection) {
+    collectionBody.replaceChildren();
+
+    for (const item of collection) {
+        const row = document.createElement("tr");
+        const values = [
+            item.title,
+            item.creator,
+            item.category,
+            item.releaseYear,
+            item.rating,
+            item.isCompleted ? "Yes" : "No"
+        ];
+
+        for (const value of values) {
+            const cell = document.createElement("td");
+            cell.textContent = String(value);
+            row.appendChild(cell);
+        }
+
+        collectionBody.appendChild(row);
     }
 }
 
