@@ -1,3 +1,11 @@
+const headings = document.querySelectorAll("h1");
+
+for (const heading of headings) {
+    heading.textContent = "Media Application";
+    heading.style.backgroundColor = "yellow";
+}
+
+
 const mediaTitle = "Trainspotting";
 const creator = "Irvine Welsh";
 const category = "Book";
@@ -70,6 +78,10 @@ const mediaItem = {
     isCompleted: isCompleted
     
 }
+
+const pTexts = document.querySelectorAll("p");
+pTexts[0].textContent=`We have ${mediaCollection.length}  items in our collection.`;
+
 // console.log(`Title: ${mediaItem.title}`);
 // console.log(`Creator: ${mediaItem.creator}`);
 // console.log(`Category: ${mediaItem.category}`);
