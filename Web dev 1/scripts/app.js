@@ -23,6 +23,8 @@ const mediaItem7 = {title: "The Beatles", creator: "John Lennon, Paul McCartney,
 const mediaItem8 = {title: "The Lord of the Rings", creator: "J.R.R. Tolkien", category: "Book", releaseYear: 1954, rating: 10, isCompleted: true};
 const mediaItem9 = {title: "The Godfather", creator: "Mario Puzo", category: "Movie", releaseYear: 1972, rating: 10, isCompleted: true};
 const mediaItem10 = {title: "Game of Thrones", creator: "George R.R. Martin", category: "Book", releaseYear: 1996, rating: 9, isCompleted: false};
+const mediaItem11 = {title: "The Dark Knight", creator: "Christopher Nolan", category: "Movie", releaseYear: 2008, rating: 9, isCompleted: true};
+
 const mediaCollection = [
     mediaItem1,
     mediaItem2,
@@ -33,7 +35,8 @@ const mediaCollection = [
     mediaItem7,
     mediaItem8,
     mediaItem9,
-    mediaItem10
+    mediaItem10,
+    mediaItem11,
 ]
     for (let i = 0; i < mediaCollection.length; i++) 
 {
@@ -48,20 +51,21 @@ const mediaCollection = [
     console.log("--------------------");
     }
 }
+let movieCount = 0;
 for (let filmcount = 0; filmcount < mediaCollection.length; filmcount++) {
-    if (mediaCollection[filmcount].category === "Movie")
-        {filmcount++;}
-     {
+    if (mediaCollection[filmcount].category === "Movie") {
+        movieCount++;
         console.log(`Title: ${mediaCollection[filmcount].title}`);
         console.log(`Creator: ${mediaCollection[filmcount].creator}`);
         console.log(`Category: ${mediaCollection[filmcount].category}`);
         console.log(`Release Year: ${mediaCollection[filmcount].releaseYear}`);
         console.log(`Rating: ${mediaCollection[filmcount].rating}`);
         console.log(`Completed: ${mediaCollection[filmcount].isCompleted}`);
-        console.log(`Number of Movies: ${filmcount}`);
+        console.log(`Movie number: ${movieCount}`);
         console.log("--------------------");
     }
 }
+console.log(`Number of Movies: ${movieCount}`);
 
 document.getElementById("mediaTitle").textContent = `Title: ${mediaTitle}`;
 document.getElementById("creator").textContent = `Creator: ${creator}`;
@@ -79,8 +83,35 @@ const mediaItem = {
     
 }
 
-const pTexts = document.querySelectorAll("p");
-pTexts[0].textContent=`We have ${mediaCollection.length}  items in our collection.`;
+const pSummary = document.getElementById("summary");
+ pSummary.textContent = `We have ${mediaCollection.length} items in our collection.`;
+
+const pIntro = document.getElementById("intro");
+const introText = pIntro.textContent;
+pIntro.innerHTML = `<strong>Introduction:</strong> ${introText}`;
+
+//Find the Button
+const displayButton = document.getElementById("display");
+displayButton.addEventListener(
+    "click",
+    function() {
+        console.log("Button clicked");
+    }
+);
+
+function displayCollection(mediaCollection)
+{
+    for (let i=0; i < mediaCollection.length; i++)
+    {
+        console.log(`Title: ${mediaCollection[i].title}`);
+        console.log(`Creator: ${mediaCollection[i].creator}`);
+        console.log(`Category: ${mediaCollection[i].category}`);
+        console.log(`Release Year: ${mediaCollection[i].releaseYear}`);
+        console.log(`Rating: ${mediaCollection[i].rating}`);
+        console.log(`Completed: ${mediaCollection[i].isCompleted}`);
+        console.log("--------------------");
+    }
+}
 
 // console.log(`Title: ${mediaItem.title}`);
 // console.log(`Creator: ${mediaItem.creator}`);
