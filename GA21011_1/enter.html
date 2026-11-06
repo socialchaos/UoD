@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <Title>Enter Patient Information</Title>
+        <link rel="stylesheet" href="Styles/patientIn.css">
+        <script src="Scripts/formScript.js" defer></script>
+    </head>
+    <body>
+        <!-- Patient input form Locally stored -->
+        <h1>Sunnyside Hospital</h1>
+        <h2>Patient Information</h2>
+        <p>Please complete all fields.</p>
+        <form>
+            <div> <!--Patient ID-->
+                
+                <label for="patientId">Patient ID:</label>
+                <input type="text" id="patientId" name="patientId" readonly>
+
+            </div>
+            <div> <!-- Patient First Name-->
+                 <label for="patientFirst">First Name:</label>
+                 <input type="text" id="patientFirst" name="patientFirst">
+            </div>
+            <div> <!-- Patient Last Name -->
+                 <label for=""patientLast">Surname:</label>
+                 <input type="text" id="patientLast" name="patientLast">
+            </div>
+            <div> <!-- Patient DOB-->
+                <label for="patientDOB">Date of Birth:</label>
+                <input type="date" id="patientDOB" name="patientDOB">
+            </div>
+            <div> <!-- Patient Height-->
+                <label for="patientHeight">Height in Centimetres:</label>
+                <input type="number" id="patientHeight" name="patientHeight">
+            </div>
+            <div> <!-- Patient Weight-->
+                <label for="patientWeight">Weight in Kilograms:</label>
+                <input type="number" id="patientWeight" name="patientWeight">
+            </div>
+
+<button type="submit">Save patient</button>
+
+        </form>
+
+
+
+
+
+
+    </body>
