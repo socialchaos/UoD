@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <Title>Enter Patient Information</Title>
+        <link rel="stylesheet" href="Styles/patientIn.css">
+        <script src="Scritpts/formScript.js" defer></script>
+    </head>
+    <body>
+        <!-- Patient input form Locally stored -->
+        <h1>Sunny Meadows</h1>
+        <h2>Patient Information</h2>
+        <p>Please complete all required fields.</p>
+        <button type="button" onclick="window.location.href='index.html'">Back to Main Menu</button>
+        <form id="patientForm"> <!-- Patient Form -->
+            <div> <!--Patient ID-->
+                
+                <label for="patientId">Patient ID: (Will be auto-generated)</label>
+                <input type="text" id="patientId" name="patientId" readonly>
+
+            </div>
+            <div> <!-- Patient First Name-->
+                 <label for="patientFirst">First Name:</label>
+                 <input type="text" id="patientFirst" name="patientFirst" required>
+            </div>
+            <div> <!-- Patient Last Name -->
+                 <label for="patientLast">Surname:</label>
+                 <input type="text" id="patientLast" name="patientLast" required>
+            </div>
+            <div> <!-- Patient DOB-->
+                <label for="patientDOB">Date of Birth:</label>
+                <input type="date" id="patientDOB" name="patientDOB" required>
+            </div>
+            <div> <!-- Patient Height-->
+                <label for="patientHeight">Height in Centimetres:</label>
+                <input type="number" id="patientHeight" name="patientHeight" required>
+            </div>
+            <div> <!-- Patient Weight-->
+                <label for="patientWeight">Weight in Kilograms:</label>
+                <input type="number" id="patientWeight" name="patientWeight" required>
+            </div>
+            <div> <!-- Patient Sex-->
+                <label for="patientSex">Sex:</label>
+                <select id="patientSex" name="patientSex">
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div> <!-- Patient Birth Sex-->
+                <label for="patientBirthSex">Birth Sex:</label>
+                <select id="patientBirthSex" name="patientBirthSex" required>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div> <!-- Patient Mobile Number-->
+                <label for="patientMobile">Mobile Number:</label>
+                <input type="tel" id="patientMobile" name="patientMobile">
+            </div>
+            <div> <!-- Patient Email-->
+                <label for="patientEmail">Email:</label>
+                <input type="email" id="patientEmail" name="patientEmail">
+            </div>
+            <div> <!-- Patient History-->
+                <label for="patientHistory">Medical History:</label>
+                <textarea id="patientHistory" name="patientHistory"></textarea>
+            </div>
+
+
+<button type="submit">Save patient</button>
+
+        </form>
+        
+
+
+
+
+
+
+
+
+    </body>

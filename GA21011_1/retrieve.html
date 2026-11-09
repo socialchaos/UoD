@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Retrieve Patient Information</title>
+        <link rel="stylesheet" href="Styles/patientIn.css">
+        <script src="Scritpts/retrieveScript.js" defer></script>
+    </head>
+    <body>
+        <h1>Sunny Meadows</h1>
+        <h2>Retrieve Patient Information</h2>
+        <button type="button" onclick="window.location.href='index.html'">Back to Main Menu</button>
+        <form id="retrieveForm">
+            <div>
+                <label for="patientId">Patient ID:</label>
+                <input type="text" id="patientId" name="patientId" required>
+            </div>
+            <button type="submit">Retrieve patient</button>
+        </form>
+        <p id="patientMessage" aria-live="polite"></p>
+
+        <section id="patientDetails" hidden>
+            <h2>Patient Information</h2>
+            <form id="patientForm">
+                <div>
+                    <label for="patientRecordId">Patient ID:</label>
+                    <input type="text" id="patientRecordId" name="patientId" readonly>
+                </div>
+                <div>
+                    <label for="patientFirst">First Name:</label>
+                    <input type="text" id="patientFirst" name="patientFirst" required>
+                </div>
+                <div>
+                    <label for="patientLast">Surname:</label>
+                    <input type="text" id="patientLast" name="patientLast" required>
+                </div>
+                <div>
+                    <label for="patientDOB">Date of Birth:</label>
+                    <input type="date" id="patientDOB" name="patientDOB" readonly>
+                </div>
+                <div>
+                    <label for="patientHeight">Height in Centimetres:</label>
+                    <input type="number" id="patientHeight" name="patientHeight" required>
+                </div>
+                <div>
+                    <label for="patientWeight">Weight in Kilograms:</label>
+                    <input type="number" id="patientWeight" name="patientWeight" required>
+                </div>
+                <div>
+                    <label for="patientSex">Sex:</label>
+                    <select id="patientSex" name="patientSex">
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="patientBirthSex">Birth Sex:</label>
+                    <select id="patientBirthSex" name="patientBirthSex" disabled>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="patientMobile">Mobile Number:</label>
+                    <input type="tel" id="patientMobile" name="patientMobile" >
+                </div>
+                <div>
+                    <label for="patientEmail">Email:</label>
+                    <input type="email" id="patientEmail" name="patientEmail" >
+                </div>
+                <div>
+                    <label for="patientHistory">Medical History:</label>
+                    <textarea id="patientHistory" name="patientHistory" ></textarea>
+                </div>
+                <button type="submit">Update patient</button>
+            </form>
+        </section>
+    </body>
+</html>
