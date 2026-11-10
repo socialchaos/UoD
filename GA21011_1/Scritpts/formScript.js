@@ -4,7 +4,7 @@ const patientIdField = document.getElementById("patientId");
 const dobField = document.getElementById("patientDOB");
 
 form.addEventListener("submit", (event) => {
-    event.preventDefault();
+    event.preventDefault(); // Reset default form submission behavior
 
     const patients = JSON.parse(localStorage.getItem("patients") || "[]");
     const dob = dobField.value;

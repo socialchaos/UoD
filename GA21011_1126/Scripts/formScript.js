@@ -32,3 +32,13 @@
 //     alert('Patient information saved successfully.');
 //     form.reset();
 // });
+
+// constant for the form element
+const form = document.getElementById('patientForm');
+// required for generating unique patient ID
+const patientId = document.getElementById('patientId');
+// required for generating unique patient ID
+const patientDOB = document.getElementById('patientDOB');
+
+
+
