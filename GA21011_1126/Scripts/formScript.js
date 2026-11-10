@@ -1,5 +1,4 @@
 //Scipt for handling patient form submission. With local storage support.
-
 //Code below is for testing patientForm functionality, and will be commented out.
 console.log('formScript.js loaded');
 const form = document.getElementById('patientForm');
