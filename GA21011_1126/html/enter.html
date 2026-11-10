@@ -29,17 +29,8 @@
             <input type="date" id="patientDOB" name="patientDOB" required>
         </div>
         <div> <!-- Patient Gender -->
-            <label for="patientGender">Gender:</label>
-            <select id="patientGender" name="patientGender" required>
-                <option value="">Select</option>
-                <option value="male">Male</option>
-                <option value="female">Female</option>
-                <option value="other">Other</option>
-            </select>
-        </div>
-        <div> <!-- Patient Birth Gender -->
-            <label for="patientBirthGender">Birth Gender:</label>
-            <select id="patientBirthGender" name="patientBirthGender" required>
+            <label for="patientSex">Gender:</label>
+            <select id="patientSex" name="patientSex" required>
                 <option value="">Select</option>
                 <option value="male">Male</option>
                 <option value="female">Female</option>
@@ -50,6 +41,24 @@
             <label for="patientHeight">Height (cm):</label>
             <input type="number" id="patientHeight" name="patientHeight" required>
         </div>
+        <div> <!-- Patient Weight -->
+            <label for="patientWeight">Weight (kg):</label>
+            <input type="number" id="patientWeight" name="patientWeight" required>
+        </div>
+        <div> <!-- Patient Mobile Number -->
+            <label for="patientMobile">Mobile Number:</label>
+            <input type="tel" id="patientMobile" name="patientMobile">
+        </div>
+        <div> <!-- Patient Email -->
+            <label for="patientEmail">Email:</label>
+            <input type="email" id="patientEmail" name="patientEmail">
+        </div>
+        <div> <!-- Patient History -->
+            <label for="patientHistory">Medical History:</label>
+            <!-- Textarea added for medical history -->
+            <textarea id="patientHistory" name="patientHistory"></textarea>
+        </div>
+
         <button type="submit">Submit</button> <!-- Submit Button -->
         <!-- Form fields for patient information go here -->
     </form>
