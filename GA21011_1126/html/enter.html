@@ -12,7 +12,41 @@
     <p>Please complete all required fields.</p>
     <button type="button" onclick="window.location.href='../index.html'">Main Menu</button>
     <form id="patientForm"> <!-- Patient Form -->
-        
+        <div> <!-- Patient ID -->
+            <label for="patientId">Patient ID: (Will be auto-generated)</label>
+            <input type="text" id="patientId" name="patientId" readonly>
+        </div>
+        <div> <!-- Patient First Name -->
+            <label for="patientFirst">First Name:</label>
+            <input type="text" id="patientFirst" name="patientFirst" required>
+        </div>
+        <div> <!-- Patient Last Name -->
+            <label for="patientLast">Surname:</label>
+            <input type="text" id="patientLast" name="patientLast" required>
+        </div>
+        <div> <!-- Patient Date of Birth -->
+            <label for="patientDOB">Date of Birth:</label>
+            <input type="date" id="patientDOB" name="patientDOB" required>
+        </div>
+        <div> <!-- Patient Gender -->
+            <label for="patientGender">Gender:</label>
+            <select id="patientGender" name="patientGender" required>
+                <option value="">Select</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+            </select>
+        </div>
+        <div> <!-- Patient Birth Gender -->
+            <label for="patientBirthGender">Birth Gender:</label>
+            <select id="patientBirthGender" name="patientBirthGender" required>
+                <option value="">Select</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+            </select>
+        </div>
+        <button type="submit">Submit</button> <!-- Submit Button -->
         <!-- Form fields for patient information go here -->
     </form>
 </body>
