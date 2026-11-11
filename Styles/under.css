@@ -1,0 +1,12 @@
+body {
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+        background-image: url('Images/under.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #288694;
+    font-family: "Trebuchet MS", Verdana, sans-serif;
+}
