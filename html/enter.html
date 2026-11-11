@@ -20,15 +20,15 @@
         </div>
         <div> <!-- Patient First Name -->
             <label for="patientFirst">First Name:</label>
-            <input type="text" id="patientFirst" name="patientFirst" required>
+            <input type="text" id="patientFirst" name="patientFirst" minlength="2" maxlength="20" required>
         </div>
         <div> <!-- Patient Last Name -->
             <label for="patientLast">Surname:</label>
-            <input type="text" id="patientLast" name="patientLast" required>
+            <input type="text" id="patientLast" name="patientLast" minlength="2" maxlength="20" required>
         </div>
         <div> <!-- Patient Date of Birth -->
             <label for="patientDOB">Date of Birth:</label>
-            <input type="date" id="patientDOB" name="patientDOB" required>
+            <input type="date" id="patientDOB" name="patientDOB" required>//need to think on this one!!!
         </div>
         <div> <!-- Patient Gender -->
             <label for="patientSex">Gender:</label>
@@ -41,19 +41,19 @@
         </div>
         <div> <!-- Patient Height -->
             <label for="patientHeight">Height (cm):</label>
-            <input type="number" id="patientHeight" name="patientHeight" required>
+            <input type="number" id="patientHeight" name="patientHeight" min="30" max="200" required>
         </div>
         <div> <!-- Patient Weight -->
             <label for="patientWeight">Weight (kg):</label>
-            <input type="number" id="patientWeight" name="patientWeight" required>
+            <input type="number" id="patientWeight" name="patientWeight" min="1" max="200" required>
         </div>
         <div> <!-- Patient Mobile Number -->
             <label for="patientMobile">Mobile Number:</label>
-            <input type="tel" id="patientMobile" name="patientMobile">
+            <input type="tel" id="patientMobile" name="patientMobile">//rules handled by type
         </div>
         <div> <!-- Patient Email -->
             <label for="patientEmail">Email:</label>
-            <input type="email" id="patientEmail" name="patientEmail">
+            <input type="email" id="patientEmail" name="patientEmail">//rules handled by type
         </div>
         <div> <!-- Patient History -->
             <label for="patientHistory">Medical History:</label>
