@@ -33,7 +33,7 @@ form.addEventListener('submit', function(event) {
     form.reset();
 });
 
-constant for the form element
+//constant for the form element
 // const form = document.getElementById('patientForm');
 // // required for generating unique patient ID
 // const patientId = document.getElementById('patientId');
