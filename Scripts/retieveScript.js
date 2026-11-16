@@ -51,6 +51,7 @@ retrieveForm.addEventListener('submit', function(event) {
             input.value = patient[field] || "";
         }
     });
+
     const height = patient.patientHeight; //creating constant for height
     const weight = patient.patientWeight; //creating constant for weight
     if (height && weight) { //Checking values before calculating BMI
@@ -65,4 +66,50 @@ retrieveForm.addEventListener('submit', function(event) {
     } else {
         document.getElementById('patientBmi').value = "";
     }
+});
+
+patientForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    if (!currentPatientId) {
+        patientMessage.textContent = "Retrieve a patient before updating.";
+        return;
+    }
+
+    let patients;
+    try {
+        patients = JSON.parse(localStorage.getItem("patients") || "[]");
+    } catch {
+        patientMessage.textContent = "Error reading patient information.";
+        return;
+    }
+
+    if (!Array.isArray(patients)) {
+        patientMessage.textContent = "Patient records are invalid; information was not updated.";
+        return;
+    }
+
+    const patientIndex = patients.findIndex(patient =>
+        patient && typeof patient.patientId === "string" &&
+        patient.patientId.toUpperCase() === currentPatientId
+    );
+    if (patientIndex === -1) {
+        patientMessage.textContent = "Patient not found; information was not updated.";
+        return;
+    }
+
+    const updatedPatient = { ...patients[patientIndex] };
+    editableFields.forEach(field => {
+        updatedPatient[field] = document.getElementById(field).value;
+    });
+    patients[patientIndex] = updatedPatient;
+
+    try {
+        localStorage.setItem("patients", JSON.stringify(patients));
+    } catch {
+        patientMessage.textContent = "Could not save patient information.";
+        return;
+    }
+
+    patientMessage.textContent = "Patient information updated successfully.";
 });
