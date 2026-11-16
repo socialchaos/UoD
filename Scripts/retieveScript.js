@@ -30,7 +30,7 @@ retrieveForm.addEventListener('submit', function(event) {
         return;
     
     }
-    // AI assisted debugging
+    // AI assisted debugging, Output wasn't showing patient IDs correctly.
     // console.log("Patients array:", patients);
     // console.log("Looking for ID:", patientId);
 
@@ -51,4 +51,18 @@ retrieveForm.addEventListener('submit', function(event) {
             input.value = patient[field] || "";
         }
     });
+    const height = patient.patientHeight; //creating constant for height
+    const weight = patient.patientWeight; //creating constant for weight
+    if (height && weight) { //Checking values before calculating BMI
+        const bmi = weight / (height / 100) ** 2; //height / 100 to convert cm to meters before squaring
+        
+        const bmiCategory = bmi < 18.5 ? "Underweight" :
+                            bmi < 24.9 ? "Normal weight" :
+                            bmi < 29.9 ? "Overweight" :
+                            bmi >= 30 ? "Obese" :
+            
+        document.getElementById('patientBmi').value = bmi.toFixed(2);
+    } else {
+        document.getElementById('patientBmi').value = "";
+    }
 });
