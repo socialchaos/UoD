@@ -3,12 +3,12 @@ body {
     margin: 0;
     padding: 20px;
     min-height: 100vh;
-        background-image: url('Images/medback.jpg');
+        background-image: url('Images/medicalV2.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
-    color: hsl(164, 87%, 17%);
+    color: hwb(193 13% 52%);
     font-family: "Trebuchet MS", Verdana, sans-serif;
 }
 
