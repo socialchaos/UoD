@@ -26,4 +26,5 @@ form.addEventListener('submit', function(event) {
      localStorage.setItem('patients', JSON.stringify(patients));
 
      alert(`Please note your unique ID number: ${patientIdValue}`);
+     form.reset();
 });

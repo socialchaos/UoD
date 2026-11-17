@@ -45,6 +45,8 @@ retrieveForm.addEventListener('submit', function(event) {
     currentPatientId = patientId;
     patientMessage.textContent = "";
     patientDetails.hidden = false;
+    document.getElementById('patientDisplayId').value = patient.patientId;
+    document.getElementById('patientDOB').value = patient.patientDOB || "";
     editableFields.forEach(field => {
         const input = document.getElementById(field);
         if (input) {
@@ -97,6 +99,9 @@ patientForm.addEventListener('submit', function(event) {
         patientMessage.textContent = "Could not save patient information.";
         return;
     }
-
-    patientMessage.textContent = "Patient information updated successfully.";
+    // added to reset form and hide details after update
+    patientForm.reset();
+    patientDetails.hidden = true;
+    currentPatientId = "";
+    patientMessage.textContent = "Patient File Updated";
 });
