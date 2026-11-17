@@ -3,6 +3,7 @@ const patientIdInput = document.getElementById('patientId');
 const patientMessage = document.getElementById('patientMessage');
 const patientDetails = document.getElementById('patientDetails');
 const patientForm = document.getElementById('patientForm');
+const deletePatient = document.getElementById('deletePatient');
 const editableFields = [
     "patientSex",
     "patientFirst",
@@ -105,4 +106,56 @@ patientForm.addEventListener('submit', function(event) {
     currentPatientId = "";
     alert("Patient File Updated");
     patientMessage.textContent = "Patient File Updated";
+});
+
+deletePatient.addEventListener('click', function() {
+    if (!currentPatientId) {
+        patientMessage.textContent = "Retrieve a patient before deleting.";
+        return;
+    }
+
+    let patients;
+    try {
+        patients = JSON.parse(localStorage.getItem("patients") || "[]");
+    } catch {
+        patientMessage.textContent = "Error reading patient information.";
+        return;
+    }
+
+    if (!Array.isArray(patients)) {
+        patientMessage.textContent = "Patient records are invalid; patient was not deleted.";
+        return;
+    }
+
+    const matches = patients.reduce((indexes, patient, index) => {
+        if (patient && typeof patient.patientId === "string" &&
+            patient.patientId.toUpperCase() === currentPatientId) {
+            indexes.push(index);
+        }
+        return indexes;
+    }, []);
+
+    if (matches.length !== 1) {
+        patientMessage.textContent = matches.length === 0
+            ? "Patient not found; patient was not deleted."
+            : "Multiple patients have this ID; patient was not deleted.";
+        return;
+    }
+
+    if (!confirm(`Delete patient ${currentPatientId}? This cannot be undone.`)) {
+        return;
+    }
+
+    patients.splice(matches[0], 1);
+    try {
+        localStorage.setItem("patients", JSON.stringify(patients));
+    } catch {
+        patientMessage.textContent = "Could not delete patient information.";
+        return;
+    }
+
+    patientForm.reset();
+    patientDetails.hidden = true;
+    currentPatientId = "";
+    patientMessage.textContent = "Patient deleted.";
 });

@@ -15,8 +15,13 @@ form.addEventListener('submit', function(event) {
      const [year, month, day] = dob.split('-'); //split DOB into year, month, and day components
      const datePart = `${day}${month}${year.slice(-2)}`;//creating datePart
      // determine sequence number for patients with the same DOB
-     const sequence = patients.filter((patient) => patient.patientDOB === dob).length + 1;
-     const patientIdValue = `ID${datePart}${String(sequence).padStart(2, '0')}`;
+     let sequence = patients.filter((patient) => patient.patientDOB === dob).length + 1;
+     let patientIdValue = `ID${datePart}${String(sequence).padStart(2, '0')}`;
+     while (patients.some((patient) => patient && typeof patient.patientId === 'string' &&
+         patient.patientId.toUpperCase() === patientIdValue)) {
+         sequence++;
+         patientIdValue = `ID${datePart}${String(sequence).padStart(2, '0')}`;
+     }
      patientId.value = patientIdValue;
      //adding newly generated patient ID to the patient object
      const patient = Object.fromEntries(new FormData(form).entries());
