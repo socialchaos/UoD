@@ -103,5 +103,6 @@ patientForm.addEventListener('submit', function(event) {
     patientForm.reset();
     patientDetails.hidden = true;
     currentPatientId = "";
+    alert("Patient File Updated");
     patientMessage.textContent = "Patient File Updated";
 });

@@ -27,4 +27,5 @@ form.addEventListener('submit', function(event) {
 
      alert(`Please note your unique ID number: ${patientIdValue}`);
      form.reset();
+     
 });
