@@ -68,8 +68,6 @@ patients.forEach(patient => {
     const sexLabel = {
         female: 'Female',
         male: 'Male',
-        other: 'Other',
-        unspecified: 'Unspecified'
     }[sexKey] || sexKey.charAt(0).toUpperCase() + sexKey.slice(1);
 
     if (!bmiBySex.has(sexKey)) {
@@ -100,9 +98,12 @@ if (bmiBySex.size === 0) {
 } else {
     bmiBySex.forEach(group => {
         const average = group.patientCount
-            ? `${(group.totalBMI / group.patientCount).toFixed(2)} (n=${group.patientCount})`
-            : 'No valid BMI data';
-        appendStatistic(averageBmiList, group.label, average);
+            ? group.totalBMI / group.patientCount
+            : null;
+        const result = average === null
+            ? 'No valid BMI data'
+            : `${average.toFixed(2)} — ${getBMICategory(average)} (n=${group.patientCount})`;
+        appendStatistic(averageBmiList, group.label, result);
     });
 }
 
