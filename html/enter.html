@@ -49,7 +49,7 @@
         </div>
         <div> <!-- Patient Mobile Number -->
             <label for="patientMobile">Mobile Number:</label>
-            <input type="tel" id="patientMobile" name="patientMobile"><!-- rules handled by type -->
+            <input type="tel" id="patientMobile" name="patientMobile" pattern="07[0-9]{9}" maxlength="11" inputmode="numeric" title="Enter an 11-digit number starting with 07"><!-- rules handled by type -->
         </div>
         <div> <!-- Patient Email -->
             <label for="patientEmail">Email:</label>
