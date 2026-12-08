@@ -98,6 +98,14 @@ textarea {
     margin: 28px auto;
 }
 
+#statistics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    max-width: 900px;
+    margin: 28px auto;
+}
+
 .patient-record,
 #allRecords > p {
     box-sizing: border-box;

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Statistics</title>
+    <link rel="stylesheet" href="../Styles/patientIn.css">
+    <script src="../Scripts/statistics.js" defer></script>
+</head>
+<body>
+    <h1>Sunny Meadows</h1>
+    <h2>Patient Statistics</h2>
+    <button type="button" onclick="window.location.href='../html/allrecords.html'">Back to All Patient Records</button>
+
+    <main id="statistics">
+        <article class="patient-record">
+            <h3>Total Patients</h3>
+            <p id="totalPatients">0</p>
+        </article>
+        <article class="patient-record">
+            <h3>Average BMI by Sex</h3>
+            <dl id="averageBmiBySex"></dl>
+        </article>
+        <article class="patient-record">
+            <h3>Patient Count by BMI Category</h3>
+            <dl id="bmiCategoryCounts"></dl>
+        </article>
+        <article class="patient-record">
+            <h3>Female Patients Aged 50 or Above</h3>
+            <p id="female50Plus">0</p>
+        </article>
+    </main>
+</body>
+</html>
