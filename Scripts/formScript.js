@@ -1,16 +1,18 @@
 //constant for the form element
 const form = document.getElementById('patientForm');
+
 // required for generating unique patient ID
 const patientId = document.getElementById('patientId');
+
 // required for generating unique patient ID
 const patientDOB = document.getElementById('patientDOB');
 
+// setting the min and max values for the DOB input field based on age limits
 const today = new Date();
 const oldestDOB = new Date(today);
 oldestDOB.setFullYear(today.getFullYear() - 120);
 const toDateInputValue = date =>
     `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
-
 patientDOB.min = toDateInputValue(oldestDOB);
 patientDOB.max = toDateInputValue(today);
 

@@ -10,8 +10,43 @@
         <h2>All Patient Records</h2>
         <button type="button" onclick="window.location.href='../index.html'">Back to Main Menu</button>
         <button type="button" onclick="window.location.href='../html/statistics.html'">View BMI Statistics</button>
+        <section id="recordControls" aria-label="Search, filter, and sort patient records">
+            <div>
+                <label for="searchRecords">Search</label>
+                <input type="search" id="searchRecords" placeholder="Name, ID, contact, or DOB">
+            </div>
+            <div>
+                <label for="filterSex">Sex</label>
+                <select id="filterSex">
+                    <option value="all">All</option>
+                    <option value="female">Female</option>
+                    <option value="male">Male</option>
+                </select>
+            </div>
+            <div>
+                <label for="filterBmi">BMI category</label>
+                <select id="filterBmi">
+                    <option value="all">All categories</option>
+                    <option value="Underweight">Underweight</option>
+                    <option value="Normal weight">Normal weight</option>
+                    <option value="Overweight">Overweight</option>
+                    <option value="Obese">Obese</option>
+                </select>
+            </div>
+            <div>
+                <label for="sortRecords">Sort by</label>
+                <select id="sortRecords">
+                    <option value="name-asc">Surname (A–Z)</option>
+                    <option value="name-desc">Surname (Z–A)</option>
+                    <option value="dob-asc">Date of birth (oldest first)</option>
+                    <option value="dob-desc">Date of birth (youngest first)</option>
+                    <option value="bmi-asc">BMI (low to high)</option>
+                    <option value="bmi-desc">BMI (high to low)</option>
+                </select>
+            </div>
+            <p id="recordCount" role="status" aria-live="polite"></p>
+        </section>
         <section id="allRecords">
-            <!-- Records will be dynamically inserted here -->
         </section>
         
     </body>

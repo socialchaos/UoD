@@ -98,6 +98,36 @@ textarea {
     margin: 28px auto;
 }
 
+#recordControls {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    max-width: 900px;
+    margin: 28px auto 0;
+    padding: 20px;
+    background: rgba(62, 121, 141, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+#recordControls > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#recordControls label,
+#recordCount {
+    color: #fff;
+}
+
+#recordCount {
+    margin: 0;
+    text-align: left;
+}
+
 #statistics {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -189,6 +219,10 @@ p {
 
     .menu-actions {
         padding: 20px 18px;
+    }
+
+    #recordControls {
+        padding: 18px;
     }
 
     .patient-record,
