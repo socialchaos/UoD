@@ -16,20 +16,19 @@
         <button type="button" onclick="unlockAllRecords()">View All Patient Records</button>
     </nav>
 
-    <script>
-        function unlockAllRecords() {
-            const keyword = window.prompt('Enter the keyword to view patient records:');
-            if (keyword === null) {
-                return;
-            }
+    <dialog id="unlockDialog" aria-labelledby="unlockTitle">
+        <form id="unlockForm">
+            <h2 id="unlockTitle">Unlock Patient Records</h2>
+            <div>
+                <label for="keyword">Keyword:</label>
+                <input type="password" id="keyword" autocomplete="off" required>
+            </div>
+            <p id="unlockMessage" aria-live="polite"></p>
+            <button type="submit">Unlock</button>
+            <button type="button" onclick="document.getElementById('unlockDialog').close()">Cancel</button>
+        </form>
+    </dialog>
 
-            if (keyword.trim() !== 'Patients') {
-                window.alert('Incorrect keyword.');
-                return;
-            }
-
-            window.location.href = './html/allrecords.html';
-        }
-    </script>
+    <script src="Scripts/unlock.js" defer></script>
 </body>
 </html>

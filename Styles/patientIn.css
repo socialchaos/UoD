@@ -26,6 +26,20 @@ form {
     gap: 14px;
 }
 
+#unlockDialog {
+    width: 620px;
+    max-width: calc(100vw - 28px);
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+#unlockDialog form {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+}
+
 .menu-actions {
     max-width: 620px;
     margin: 28px auto;
