@@ -77,6 +77,53 @@ textarea {
     resize: vertical;
 }
 
+#allRecords {
+    display: grid;
+    gap: 16px;
+    max-width: 900px;
+    margin: 28px auto;
+}
+
+.patient-record,
+#allRecords > p {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 20px;
+    background: rgba(62, 121, 141, 0.94);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+#allRecords > p {
+    text-align: left;
+}
+
+.patient-record h3 {
+    margin: 0 0 14px;
+    color: #fff;
+}
+
+.patient-record dl {
+    display: grid;
+    grid-template-columns: minmax(140px, 1fr) minmax(0, 2fr);
+    gap: 8px 14px;
+    margin: 0;
+}
+
+.patient-record dt {
+    color: #dee5ea;
+    font-weight: 680;
+}
+
+.patient-record dd {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
 button {
     padding: 10px 12px;
     border: 1px solid rgba(255, 255, 255, 0.75);
@@ -120,5 +167,19 @@ p {
 
     .menu-actions {
         padding: 20px 18px;
+    }
+
+    .patient-record,
+    #allRecords > p {
+        padding: 18px;
+    }
+
+    .patient-record dl {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
+    }
+
+    .patient-record dd {
+        margin-bottom: 8px;
     }
 }

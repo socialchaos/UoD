@@ -13,8 +13,23 @@
     <nav class="menu-actions" aria-label="Patient Management">
         <button type="button" onclick="window.location.href='./html/enter.html'">Enter Patient Information</button>
         <button type="button" onclick="window.location.href='./html/retrieve.html'">View Patient Information</button>
-        <button type="button" onclick="window.location.href='./html/allrecords.html'">View All Patient Records</button>
+        <button type="button" onclick="unlockAllRecords()">View All Patient Records</button>
     </nav>
 
+    <script>
+        function unlockAllRecords() {
+            const keyword = window.prompt('Enter the keyword to view patient records:');
+            if (keyword === null) {
+                return;
+            }
+
+            if (keyword.trim() !== 'Patients') {
+                window.alert('Incorrect keyword.');
+                return;
+            }
+
+            window.location.href = './html/allrecords.html';
+        }
+    </script>
 </body>
 </html>
