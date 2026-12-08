@@ -102,7 +102,7 @@ if (bmiBySex.size === 0) {
             : null;
         const result = average === null
             ? 'No valid BMI data'
-            : `${average.toFixed(2)} — ${getBMICategory(average)} (n=${group.patientCount})`;
+            : `${average.toFixed(2)} — ${getBMICategory(average)}`;
         appendStatistic(averageBmiList, group.label, result);
     });
 }
