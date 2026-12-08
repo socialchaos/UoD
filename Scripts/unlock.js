@@ -14,7 +14,7 @@ unlockForm.addEventListener('submit', function(event) {
     event.preventDefault();
 
     if (keywordInput.value.trim() !== 'Patients') {
-        unlockMessage.textContent = 'Incorrect keyword.';
+        unlockMessage.textContent = 'Incorrect Password.';
         keywordInput.value = '';
         keywordInput.focus();
         return;
