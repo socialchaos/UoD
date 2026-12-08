@@ -5,6 +5,15 @@ const patientId = document.getElementById('patientId');
 // required for generating unique patient ID
 const patientDOB = document.getElementById('patientDOB');
 
+const today = new Date();
+const oldestDOB = new Date(today);
+oldestDOB.setFullYear(today.getFullYear() - 120);
+const toDateInputValue = date =>
+    `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+
+patientDOB.min = toDateInputValue(oldestDOB);
+patientDOB.max = toDateInputValue(today);
+
 // AI Assisted in the code, not generated manually inputed and confirmed.
 form.addEventListener('submit', function(event) {
     event.preventDefault();
